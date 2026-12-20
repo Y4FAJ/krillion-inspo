@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 48" shape-rendering="crispEdges">
+  <style>
+    .prop{transform-origin:6px 28px;animation:spin .28s steps(3) infinite alternate}
+    .eyes{transform-origin:52px 27px;animation:blink 5s steps(1) infinite}
+    .signal{animation:signal 2s steps(1) infinite}
+    @keyframes spin{from{transform:scaleY(1)}to{transform:scaleY(-1)}}
+    @keyframes blink{0%,55%,59%,62%,100%{transform:scaleY(1)}53%,57%,61%{transform:scaleY(.22)}}
+    @keyframes signal{0%,85%{fill:#ff7556}88%,95%{fill:#fffaa2}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <!-- antenna, periscope and stabilizers -->
+  <path fill="#041435" d="M29 13V6h2v7zM28 3h4v1h1v3h-1v1h-4V7h-1V4h1zM36 12V4h1V3h1V2h7V1h4v1h1v7h-1v1h-4V9h-3v3z"/>
+  <path fill="#627b9a" d="M38 12V5h1V4h6v3h-5v5zM46 3h2v5h-2z"/>
+  <path fill="#c2e9fc" d="M38 6V5h1V4h4v1h-4v3h-1zM46 3h2v2h-2z"/>
+  <path class="signal" fill="#ff7556" d="M29 4h2v1h1v1h-1v1h-2V6h-1V5h1z"/>
+  <path fill="#051637" d="M12 22v-9h1v-1h5v1h2v2h2v2h2v4zM12 33v9h1v1h5v-1h2v-2h2v-2h2v-4zM21 40h43v3h-3v2h-4v2H32v-1h-4v-2h-4v-2h-3z"/>
+  <path fill="#e44827" d="M14 22v-8h3v1h2v2h2v4zM14 33v8h3v-1h2v-2h2v-4zM26 42h34v1h-4v2H33v-1h-4v-1h-3z"/>
+  <path fill="#ff9756" d="M14 14h3v1h1v1h-4zM14 34h2v5h-2z"/>
+  <!-- propeller -->
+  <g class="prop">
+    <path fill="#031434" d="M3 17h4v1h1v2h1v6H8v5H7v8H6v1H2v-1H1v-6h1v-2h1v-6H2v-7h1z"/>
+    <path fill="#53b6d3" d="M4 19h2v2h1v5H5v-2H4zM3 34h1v-3h2v4H5v3H3z"/>
+    <path fill="#d4faff" d="M4 19h2v2H4zM3 34h1v-2h1v3H3z"/>
+  </g>
+  <path fill="#031434" d="M2 26h2v-1h6v-3h4v-3h5v17h-6v-2h-3v-3H4v-1H2z"/>
+  <path fill="#779bb8" d="M4 27h6v2H4zM12 24h4v8h-4z"/>
+  <path fill="#cbfaff" d="M4 27h4v1H4zM12 24h4v2h-4z"/>
+  <!-- pressure hull -->
+  <path id="hull" fill="#041331" d="M14 22h2v-2h2v-2h2v-2h3v-2h4v-2h5v-2h4V9h15v1h5v1h4v2h3v2h3v2h2v3h2v4h1v8h-1v3h-2v3h-3v2h-3v2h-5v1H32v-1h-5v-1h-4v-2h-3v-2h-2v-2h-2v-2h-2z"/>
+  <path fill="#ce5019" d="M16 23h2v-2h2v-2h2v-2h2v-1h4v-2h5v-2h4v-1h13v1h5v1h4v2h3v2h3v2h2v3h1v3h1v6h-1v3h-2v3h-3v2h-3v1h-4v1H33v-1h-5v-1h-4v-2h-3v-2h-2v-2h-2v-2h-1z"/>
+  <path fill="#ff9910" d="M16 23h2v-2h2v-2h2v-2h2v-1h4v-2h5v-2h4v-1h13v1h5v1h4v2h3v2h3v2h2v3h1v3h1v6h-1v3h-3v2H60v2H32v-1h-4v-1h-4v-2h-4v-2h-2v-2h-2z"/>
+  <path fill="#ffcd22" d="M16 23h2v-2h2v-2h2v-2h2v-1h4v-2h5v-2h4v-1h13v1h5v1h4v2h3v2h3v2h2v3h1v3h1v4H30v-1h-5v-1h-4v-1h-5z"/>
+  <path fill="#ffed64" d="M20 19h2v-2h2v-1h4v-2h5v-2h4v-1h13v1h5v1h4v2h-7v1h-9v1H31v2h-5v2h-6z"/>
+  <path fill="#fffdd0" d="M27 17h2v-2h5v-2h7v1h-5v2h-5v1zM23 19h3v1h-3z"/>
+  <!-- vents and bolts -->
+  <path fill="#af490f" d="M23 24h2v6h-2zM27 24h2v6h-2zM31 24h2v6h-2zM32 34h2v2h-2zM21 31h2v2h-2zM28 19h2v2h-2z"/>
+  <path fill="#452630" d="M23 24h2v4h-2zM27 24h2v4h-2zM31 24h2v4h-2z"/>
+  <path fill="#ffe455" d="M23 30h2v1h-2zM27 30h2v1h-2zM31 30h2v1h-2zM32 34h1v1h-1zM21 31h1v1h-1zM28 19h1v1h-1z"/>
+  <!-- window surround -->
+  <path fill="#ce5213" d="M36 26h29v9h-2v3h-3v2H42v-2h-3v-3h-2v-3h-1z"/>
+  <path fill="#051936" d="M43 14h14v1h3v2h2v2h2v3h1v9h-1v3h-2v2h-2v2h-4v1H44v-1h-3v-2h-2v-2h-2v-3h-1v-9h1v-3h2v-2h2v-2h2z"/>
+  <path fill="#3c587e" d="M44 16h12v1h3v1h2v3h2v10h-1v2h-2v2h-3v2H44v-1h-2v-2h-2v-2h-2V22h1v-2h2v-2h3z"/>
+  <path fill="#85b1c8" d="M44 16h12v1h3v1h2v3h2v5H38v-4h1v-2h2v-2h3zM42 34h3v1h-3zM60 32h2v1h-2z"/>
+  <path fill="#e5fbff" d="M44 16h11v1H44zM41 18h3v1h-3zM39 21h2v2h-2zM59 19h1v1h-1z"/>
+  <path fill="#061331" d="M46 18h10v1h2v1h2v2h1v2h1v6h-1v2h-2v2h-2v1H45v-1h-2v-2h-2v-2h-1v-7h1v-2h2v-2h3z"/>
+  <path fill="#0089c7" d="M46 20h10v1h2v1h1v2h1v6h-1v1h-2v2H46v-1h-2v-2h-2v-6h1v-2h1v-1h2z"/>
+  <path fill="#022959" d="M46 21h10v1h2v2h1v5h-2v2h-3v1h-9v-2h-2v-5h1v-2h2z"/>
+  <path fill="#035087" d="M46 21h10v1h2v1h-9v1h-4v2h-2v-2h1v-2h2z"/>
+  <path fill="#68effe" d="M45 21h3v1h-3v2h-2v-2h2zM57 31h2v1h-2z"/>
+  <g class="eyes" fill="#89ffff"><path d="M48 25h2v4h-2zM55 25h2v4h-2z"/><path fill="#fff" d="M48 25h2v2h-2zM55 25h2v2h-2z"/></g>
+  <!-- lamp -->
+  <path fill="#041331" d="M67 25h3v-1h4v1h1v7h-1v1h-6v-1h-1z"/>
+  <path fill="#455b7c" d="M68 27h3v4h-3z"/>
+  <path fill="#ffb80f" d="M70 26h3v5h-3z"/>
+  <path fill="#fffdd7" d="M72 26h2v5h-2z"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 24" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".46" stop-color="#e1feff"/><stop offset=".46" stop-color="#adf7ff"/>
+      <stop offset=".7" stop-color="#85ecff"/><stop offset=".7" stop-color="#58e1ff"/>
+      <stop offset=".91" stop-color="#52dcfe"/><stop offset=".91" stop-color="#20bfed"/>
+    </linearGradient>
+    <path id="letters" fill-rule="evenodd" d="
+      M3 3h13v4H8v3h6v4H8v6H3V4h1V3Z
+      M18 20V5h1V4h1V3h9v1h1v1h1v15h-5v-5h-3v5Zm5-13v4h3V7Z
+      M33 3h13v4h-4v13h-5V7h-4Z
+      M48 3h5v7h4V3h5v17h-5v-6h-4v6h-5Z
+      M66 3h10v1h1v1h1v13h-1v1h-1v1H66v-1h-1v-1h-1V5h1V4h1Zm3 4v9h4V7Z
+      M80 3h5v2h2v2h2v2h2V7h2V5h2V3h5v17h-5V10h-1v2h-2v2h-4v-2h-2v-2h-1v10h-5Z"/>
+  </defs>
+  <g stroke-linejoin="miter">
+    <use href="#letters" fill="#021339" stroke="#021339" stroke-width="4" y="2"/>
+    <use href="#letters" fill="#05173c" stroke="#05173c" stroke-width="4"/>
+    <use href="#letters" fill="#1261bd" y="2"/>
+    <use href="#letters" fill="#118fe1" y="1"/>
+    <use href="#letters" fill="url(#ice)"/>
+  </g>
+  <path fill="white" d="M4 3h12v1H5v1H4zM20 3h9v1h-8v1h-1zM33 3h13v1H33zM48 3h5v1h-5zM57 3h5v1h-5zM66 3h10v1h-9v1h-1zM80 3h5v1h-5zM95 3h5v1h-5z"/>
+  <path fill="#d7ffff" d="M3 10h1v4H3zM18 10h1v3h-1zM37 10h1v4h-1zM48 10h1v3h-1zM64 10h1v4h-1zM80 10h1v3h-1zM95 10h1v4h-1z"/>
+</svg>
