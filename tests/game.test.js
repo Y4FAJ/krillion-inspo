@@ -47,6 +47,7 @@ test('accents, known aliases, symbols and clear typos',()=>{
   assert.equal(match(q('Name a US president who held'),'Bush').ambiguous,true)
   const blood=q('Name one of the eight major blood types')
   assert.equal(match(blood,'A+').answer.name,'A positive')
+  assert.equal(match(blood,'positive').answer,undefined)
   assert.equal(match(blood,'AB-').answer.name,'AB negative')
   assert.equal(match(q('Name any element'),'Ag').answer.name,'Silver')
   assert.equal(match(q('Name a Pixar feature'),'Toy Story Two').answer.name,'Toy Story 2')

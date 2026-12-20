@@ -156,6 +156,11 @@ mark{color:#081433;background:var(--gold)}
   #modal .panel{padding:15px 20px}
   #content{max-height:calc(100dvh - 110px)}
 }
+@media(max-width:380px){
+  /* Keep the record on one line when the results screen adds Home. */
+  header:has(#homeKey:not([hidden])) #stats{display:none}
+  .hud strong{white-space:nowrap}
+}
 @media(max-width:360px){
   #score{padding-inline:12px}
   #score svg{display:none}

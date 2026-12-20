@@ -76,7 +76,7 @@ export function normalize(input) {
     .normalize('NFD').replace(/\p{M}/gu,'')
     .replace(/ø/g,'o').replace(/ł/g,'l').replace(/ß/g,'ss').replace(/ı/g,'i')
     .replace(/^([abo]|ab)\s*([+\-−])$/, (_,g,s)=>g+(s==='+'?'positive':'negative'))
-    .replace(/^(?:the|an|a)\s+(?=\w)/,'').replace(/&/g,' and ')
+    .replace(/^(?:the|an|a)\s+(?!(?:pos|neg)(?:itive|ative)?$)(?=\w)/,'').replace(/&/g,' and ')
     .replace(/\b[a-z]+\b/g, word=>Object.hasOwn(numbers,word)?numbers[word]:word)
     .replace(/[^a-z0-9]/g,'')
 }
