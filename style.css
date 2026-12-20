@@ -25,8 +25,11 @@ img{display:block;image-rendering:pixelated;user-select:none;-webkit-user-drag:n
 
 /* A different layout of the reef keeps both edges in view on a phone. */
 #ocean,#veil,#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-#ocean{z-index:0;background:linear-gradient(transparent 10%,#001c6014 47%,#07143a24),url(assets/reef.png) center/100% 100% no-repeat,#0756b9}
-#veil{background:linear-gradient(#00164895,#000e41cc);opacity:0;transition:opacity 1.2s ease}
+#ocean{z-index:0;background:#031847}
+#water,#reef{position:absolute;inset:0;width:100%;height:100%}
+#water{image-rendering:pixelated}
+#reef{background:linear-gradient(transparent 10%,#001c6014 47%,#07143a24),url(assets/reef.png) center/100% 100% no-repeat,#0756b9}
+#veil{background:linear-gradient(#00164895,#000e41cc);opacity:0;transition:opacity .45s ease}
 #particles i{position:absolute;bottom:-10%;left:var(--left);width:var(--size);height:var(--size);background:#aefaff;opacity:0;animation:rise var(--speed) var(--delay) linear infinite}
 @keyframes rise{12%{opacity:.65}65%{opacity:.15}85%{opacity:0}to{transform:translate(var(--drift),-112vh)}}
 header{position:absolute;top:max(var(--gap),env(safe-area-inset-top));left:max(var(--gap),env(safe-area-inset-left));right:max(var(--gap),env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;z-index:2}
@@ -94,7 +97,7 @@ h1 img{width:100%;height:auto}
 #how{height:clamp(54px,7.1svh,68px);font-size:clamp(29px,4svh,36px);--surface:#082d68;--side:#1773b6;--rim:#65ddff}
 #how svg{color:#87f5ff;width:.76em;height:.76em}
 @media(max-aspect-ratio: 1/1){
-  #ocean{background-image:linear-gradient(transparent 5%,#00134f32),url(assets/mobile.png)}
+  #reef{background-image:linear-gradient(transparent 5%,#00134f32),url(assets/mobile.png)}
   .brand{width:min(81vw,640px)}
   .craft{width:min(26svh,52vw)}
   .brand p{font-size:clamp(21px,5.7vw,38px);width:120%;margin-left:-10%}

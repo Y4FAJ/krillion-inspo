@@ -1,0 +1,207 @@
+/* Read the prompt first. Reserve the same space for the live form. */
+#ready {
+  height:142px;display:flex;align-items:center;justify-content:center;gap:20px;
+  font:normal 31px/1 var(--pixel);text-transform:uppercase;letter-spacing:1px;color:var(--gold)
+}
+#countdown{
+  display:grid;place-items:center;width:67px;height:67px;background:#102f5c;
+  font:normal 56px/.9 var(--pixel);border:3px solid var(--gold);box-shadow:inset 0 -5px #061840,0 4px #041332
+}
+#game{animation:question-in .34s ease-out}
+#form{animation:open-input .22s ease-out}
+#feedback{overflow-wrap:anywhere}
+@keyframes question-in{from{transform:translateY(28px);opacity:0}}
+@keyframes open-input{from{transform:translateY(9px);opacity:0}}
+
+/* Keep a fixed depth pointer and roll the numbered tape behind it. */
+#gauge {
+  position:absolute;inset:0 auto 0 clamp(32px,7vw,130px);width:98px;
+  mask-image:linear-gradient(transparent 9%,#000 25% 77%,transparent 96%);
+  font:normal 23px/1 var(--pixel);text-shadow:0 2px 1px #021440;color:#c1eaff;
+  opacity:.58;transition:opacity .26s
+}
+#ticks,#gauge>i{position:absolute;top:var(--focus);left:0}
+#ticks{width:100%;border-left:2px solid #91dfff88}
+#ticks span{
+  display:flex;position:relative;align-items:flex-start;height:var(--step);padding-left:31px;
+  line-height:0;white-space:nowrap
+}
+#ticks span::before{
+  content:"";position:absolute;left:0;top:-1px;width:10px;height:100%;
+  background:linear-gradient(#a7dfffaa 2px,transparent 2px) 0 0/100% 20%
+}
+#ticks span:not(:empty)::after{
+  content:"";position:absolute;left:0;top:-1px;width:23px;height:3px;background:currentColor
+}
+#gauge>i{
+  width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--gold);border:2px solid #ffeebe;box-shadow:0 0 12px #ffcf47
+}
+.moving #gauge{opacity:1}
+.moving #reef,.moving #ticks{will-change:transform}
+@media(max-width:950px){
+  #gauge{left:22px;opacity:0;font-size:19px}
+  #ticks span{padding-left:18px}
+  #ticks span::before{width:7px}
+  #ticks span:not(:empty)::after{width:13px}
+}
+@media(max-width:550px){
+  #gauge{left:13px;mask-image:linear-gradient(transparent 10%,black 20% 43%,transparent 61%)}
+  #ticks span{font-size:16px}
+  #gauge>i{width:10px;height:10px}
+}
+
+/* The question panel gives way to open water. */
+#round.showing{position:relative;justify-content:center;isolation:isolate;padding-top:calc(var(--gap) + var(--bar) + 58px)}
+.showing::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse min(77vw,540px) 63% at 50% 57%,#010e3ce6,transparent);
+}
+.showing .trail{display:block;position:absolute;top:var(--gap);height:var(--bar);margin:0;width:min(31%,355px)}
+.showing #markers{bottom:50%;transform:translateY(50%)}
+.showing #mini{display:none}
+.showing:has(.surfacing) .trail{opacity:0}
+#reveal{
+  width:min(590px,100%);position:relative;display:grid;justify-items:center;
+  font:normal 28px/1 var(--pixel);text-shadow:0 3px #041336;
+  --sub-width:clamp(144px,min(25svh,46vw),242px)
+}
+#vessel{
+  width:var(--sub-width);position:relative;
+  margin:0 auto clamp(22px,4svh,44px);pointer-events:none
+}
+#hull{position:relative;transform-origin:55% 55%}
+#hull img{position:relative;width:100%;height:auto;filter:drop-shadow(0 5px #00063144)}
+#hull .beam{width:126%;left:95%}
+.diving .wake i,.surfacing .wake i{animation-duration:1.1s}
+.arrived #hull,.missed #hull{animation:bob 4s ease-in-out infinite}
+#vessel::before,.ping{
+  content:"";position:absolute;top:54%;left:53%;width:155%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,var(--glow),transparent);opacity:.34
+}
+.arrived .ping{background:none;opacity:0;border:4px solid var(--glow);border-radius:50%;animation:sonar .75s ease-out}
+@keyframes sonar{from{opacity:.76;scale:.34;transform-origin:0 0}to{opacity:0;scale:1.24;transform-origin:0 0}}
+#pips{display:flex;align-items:center;justify-content:center;gap:10px;height:22px;margin-bottom:12px}
+#pips i{width:16px;height:16px;transition:transform .18s}
+#pips i:not(.lit){background:#294775;box-shadow:inset 2px 3px #071a45,inset -2px -2px #4973a3}
+#pips .latest{transform:scale(1.4)}
+#reveal.surfacing #pips,#reveal.missed #pips{visibility:hidden}
+#travelling,#landed{
+  width:100%;display:flex;align-items:center;flex-direction:column;justify-content:space-between;
+  min-height:clamp(250px,38svh,358px)
+}
+#travelling{justify-content:flex-start;gap:14px;padding-top:16px}
+#locked,.answer{font:1000 clamp(23px,3.4svh,32px)/1.12 Nunito,Arial,sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+#travelMetres{color:var(--glow);font-size:clamp(52px,9svh,88px)}
+#fastForward{margin-top:auto;font-size:22px}
+#fastForward:focus-visible{outline:0;text-decoration:underline;text-underline-offset:4px}
+#result{
+  width:100%;flex:1;display:grid;align-content:center;gap:10px;justify-items:center;
+  margin-bottom:clamp(19px,3.8svh,40px);animation:surface-in .38s ease-out
+}
+#result h3{
+  font:normal clamp(54px,min(10svh,10vw),99px)/.87 var(--pixel);color:var(--glow);
+  text-shadow:0 5px #031234,0 0 24px color-mix(in srgb,var(--glow) 40%,transparent)
+}
+.missed #result h3{color:#ffa490}
+.gain{
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(26px,4.3svh,40px);color:#bdfaff
+}
+.gain b{font-weight:400;color:var(--glow);border-right:2px solid #85cfff70;padding-right:17px;margin-right:15px}
+.gain svg{font-size:.58em;margin-right:7px}
+.compare{font:800 clamp(14px,1.95svh,18px)/1.3 Nunito,sans-serif;color:#c8e2ff;text-wrap:balance}
+#next{width:min(100%,344px);animation:surface-in .32s .1s backwards}
+#next svg{font-size:.72em}
+#view{font-size:24px}
+#landed .link,#fastForward{text-shadow:0 2px 3px #021645,0 0 6px #021645}
+@keyframes surface-in{from{transform:translateY(15px);opacity:0}}
+body:has(dialog[open]) :is(#hull,.wake i,#particles i){animation-play-state:paused}
+
+/* A continuous trace records the trip. Each row also shows its own gain. */
+#route{margin-top:12px;animation:plot .8s ease-out}
+#route svg{width:100%;height:auto;max-height:76px;shape-rendering:geometricPrecision}
+@keyframes plot{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#details button{position:relative}
+#details button::after{
+  position:absolute;content:"";width:var(--gain);height:2px;bottom:0;left:0;
+  background:var(--tint);opacity:.8;animation:plot .65s ease-out
+}
+#details button:is(:hover,:focus-visible)::after{opacity:1}
+@media(max-width:760px){
+  .showing .trail{top:calc(var(--bar) + var(--gap) + 13px);width:min(64%,304px);height:19px}
+  .showing #markers i{width:13px;height:13px}
+  #result h3{font-size:clamp(40px,12.3vw,65px)}
+  .showing::before{background:radial-gradient(ellipse 78% 60% at 50% 59%,#011039df,transparent)}
+}
+@media(max-width:560px){
+  #ready{height:131px}
+  #reveal{width:min(100%,400px)}
+  #next{width:min(86%,311px)}
+  #view{font-size:22px}
+  #result{padding-inline:5px}
+  #pips i{width:14px;height:14px}
+  #pips{gap:8px}
+  .compare{font-size:14px}
+}
+@media(max-height:840px){
+  #route{margin-top:7px}
+  #route svg{max-height:54px}
+  #finish .panel{padding-block:20px}
+  #details{margin:12px 0}
+  #details button{padding-block:5px}
+}
+@media(max-height:760px){
+  #reveal{--sub-width:min(22svh,42vw)}
+  #result{gap:8px;margin-bottom:18px}
+  #route svg{max-height:50px}
+  #finish .distance{font-size:54px}
+  #finish #details{margin:9px 0}
+  #finish #details button{min-height:30px;padding-block:4px}
+}
+@media(max-height:680px){
+  #finish .panel{padding-block:15px}
+  #finish .distance{font-size:46px}
+  #route svg{max-height:42px}
+  #finish #share{margin-top:0;min-height:34px}
+  #finish #again{height:54px}
+  #finish #details{margin:8px 0}
+  #finish #details button{min-height:28px;padding-block:3px}
+}
+@media(max-height:620px){
+  #reveal{--sub-width:19svh}
+  #travelling,#landed{min-height:212px}
+  #result h3{font-size:clamp(35px,min(10svh,12vw),55px)}
+  #vessel{margin-bottom:14px}
+  #result{gap:6px;margin-bottom:12px}
+  #pips{margin-bottom:4px}
+  #view{margin-top:3px}
+  #route{display:none}
+  .answer,#locked{font-size:21px}
+  .gain{font-size:24px}
+}
+@media(max-height:540px){
+  #ready{height:79px;font-size:25px}
+  #countdown{width:47px;height:47px;font-size:36px}
+  #round.showing{padding-top:calc(var(--bar) + var(--gap) + 12px);padding-bottom:9px}
+  #round.showing .trail{display:none}
+  #reveal{--sub-width:min(18svh,92px)}
+  #vessel{margin-bottom:4px}
+  #pips{height:15px}
+  #pips i{width:10px;height:10px}
+  #travelling,#landed{min-height:174px}
+  #result{gap:4px;margin-bottom:9px}
+  #next{width:min(78%,280px);font-size:25px}
+  #travelling{gap:7px;padding-top:6px}
+  #travelMetres{font-size:44px}
+  #view{font-size:20px}
+  #game .prompt{padding:8px 0}
+  #game #feedback{font-size:14px;min-height:0;padding-top:5px}
+}
+@media(max-height:440px) and (min-width:620px){
+  #reveal{grid-template-columns:35% 65%;width:min(90vw,750px)}
+  #vessel{grid-area:1/1;align-self:center;width:25vw;max-width:170px}
+  #pips{grid-area:1/1;align-self:end;margin-bottom:14px}
+  #travelling,#landed{grid-area:1/2;min-height:207px}
+  #gauge{display:none}
+}

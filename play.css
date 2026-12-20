@@ -1,6 +1,4 @@
 main{overflow:clip}
-#particles i.rush{aspect-ratio:1;height:auto;background:#91e9ff20;border:2px solid #93eaff99;border-radius:50%;animation:ascend 1.2s ease-out both}
-@keyframes ascend{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-113vh);opacity:0}}
 @media(max-width:365px){.brand p{font-size:5.55vw}}
 @media(max-height:430px) and (orientation:landscape){.brand p{width:140%;margin-left:-20%}}
 
@@ -18,7 +16,7 @@ main{overflow:clip}
   font:750 17px/1.35 Nunito,Arial,sans-serif;letter-spacing:0;
 }
 .block.panel::after{background:linear-gradient(#0c3165 0,#071d49 45%,#071c44 100%)}
-.info,.timer,.kicker,.rarity,.group h3,.tiers>div{display:flex;align-items:center}
+.info,.timer,.kicker,.group h3,.tiers>div{display:flex;align-items:center}
 .info{justify-content:space-between;font:normal 27px/1 var(--pixel);text-transform:uppercase;letter-spacing:1px;color:#c6e7ff}
 .timer{color:var(--aqua);gap:9px;font-size:30px;text-transform:none;letter-spacing:.3px}
 .timer svg{font-size:20px}
@@ -43,14 +41,7 @@ main{overflow:clip}
 .link{font:normal 25px/1.05 var(--pixel);letter-spacing:.35px;color:#bbe6ff;min-height:42px}
 .link svg,.panel .gold svg{font-size:.7em}
 .link:disabled{opacity:.4}
-.revealed .track,.revealed .timer svg,.revealed #accepted{display:none}
-.revealed .prompt{min-height:0;padding:20px 0 18px;border-bottom:2px solid #214577;gap:10px}
-.revealed #question{font-size:23px}
-#result{padding:24px 0;display:grid;align-content:center;min-height:157px;gap:8px}
-#result h3{font:1000 32px/1.05 Nunito,sans-serif;color:white;text-wrap:balance}
 #result strong,#content strong{color:var(--gold)}
-.rarity{color:var(--tint);font:normal 32px/1 var(--pixel);gap:10px;justify-content:center}
-.gain{font:normal 26px/1 var(--pixel);color:var(--aqua)}
 .gem{width:17px;height:17px;display:inline-block;flex-shrink:0;clip-path:polygon(30% 0,70% 0,70% 15%,85% 15%,85% 30%,100% 30%,100% 70%,85% 70%,85% 85%,70% 85%,70% 100%,30% 100%,30% 85%,15% 85%,15% 70%,0 70%,0 30%,15% 30%,15% 15%,30% 15%);background:var(--tint);box-shadow:inset 0 -4px #09174855,inset 4px 4px #ffffff77}
 #next,#again,#resume{width:100%;height:65px;font-size:34px;letter-spacing:1px}
 #view,#share,#endDive{margin-top:9px}
@@ -106,7 +97,6 @@ mark{color:#081433;background:var(--gold)}
   #submit{width:60px;height:56px;padding-inline:0}
   #guess{font-size:18px;padding:5px 10px}
   .entry{gap:6px}
-  #result h3{font-size:27px}
   #next,#again,#resume{height:58px;font-size:29px}
   #feedback{font-size:14px;min-height:33px}
   #mini{width:63px}
@@ -118,7 +108,6 @@ mark{color:#081433;background:var(--gold)}
   #details{grid-template-columns:minmax(0,1fr)}
   #total>p:last-child{font-size:15px}
   .distance{font-size:60px}
-  .revealed #question{font-size:20px}
   #content{font-size:16px}
   .tiers>div,.group h3{font-size:22px}
   .dialogHead h2{font-size:36px}
@@ -134,7 +123,6 @@ mark{color:#081433;background:var(--gold)}
   #mini{width:57px}
   #details{margin:10px 0}
   #details button{padding-block:4px;min-height:30px}
-  #result{min-height:125px;padding:16px 0}
   .distance{font-size:55px}
 }
 @media(max-height:540px){
@@ -146,9 +134,6 @@ mark{color:#081433;background:var(--gold)}
   #game .prompt{padding:12px 0;min-height:0;gap:6px}
   #question{font-size:20px}
   #accepted{display:none}
-  #result{min-height:0;padding:10px 0}
-  #result h3{font-size:21px}
-  .rarity,.gain{font-size:23px}
   #next,#submit{height:48px}
   #feedback:empty{min-height:0}
   #skip,#view{min-height:31px;font-size:21px;margin-top:0}
